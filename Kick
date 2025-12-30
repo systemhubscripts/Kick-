@@ -1,0 +1,21 @@
+--====================================
+-- EXPULSAR AUTOMATICAMENTE CELULAR
+--====================================
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+
+-- Detecta se é celular
+local function isMobile()
+	return UserInputService.TouchEnabled 
+		and not UserInputService.KeyboardEnabled
+end
+
+-- Pequeno delay pra garantir carregamento
+task.wait(2)
+
+if isMobile() then
+	player:Kick("SEU DISPOSITIVO NAO E COMPATÍVEL")
+end
